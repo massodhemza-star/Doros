@@ -16,5 +16,17 @@
     "Status": "Statut",
     "Active": "Actif",
     "Inactive": "Inactif",
-    "Password": "Mot de passe"
+    "Password": "Mot de passe",
+    "Package": "Package",
+    "Packages": "Packages",
+    "Price": "Prix",
+    "Monthly Lesson Limit": "Limite mensuelle de leçons",
+    "Daily Lesson Limit": "Limite quotidienne de leçons",
+    "Duration (Days)": "Durée (En Jours)",
+    "Subscription": "Abonnement",
+    "Subscriptions": "Abonnements",
+    "Starts At": "Date de début",
+    "Ends At": "Date de fin",
+    "Lessons Used This Month": "Leçons utilisées (ce mois)",
+    "Lessons Used Today": "Leçons utilisées (aujourd'hui)"
 }

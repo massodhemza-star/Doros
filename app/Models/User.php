@@ -49,4 +49,9 @@ class User extends Authenticatable implements FilamentUser // ✨ إضافة imp
         // المتربص (رقم 3) أو أي شخص آخر لا يمكنه الدخول للوحات
         return false;
     }
+    // أضف هذه الدالة داخل كلاس User
+    public function subscription()
+    {
+        return $this->hasOne(Subscription::class)->where('is_active', true)->latestOfMany();
+    }
 }
