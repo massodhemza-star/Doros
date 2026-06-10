@@ -18,6 +18,7 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->tinyInteger('role')->default(2);
+            $table->boolean('is_active')->default(true); // ✨ تم دمج حقل التفعيل هنا
             $table->rememberToken();
             $table->timestamps();
         });

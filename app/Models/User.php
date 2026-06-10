@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password', 'role'])] // ✨ إضافة حقل الرتبة هنا
+#[Fillable(['name', 'email', 'password', 'role', 'is_active'])] // ✨ إضافة حقل الرتبة هنا
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements FilamentUser // ✨ إضافة implements
 {
@@ -33,6 +33,9 @@ class User extends Authenticatable implements FilamentUser // ✨ إضافة imp
 
     public function canAccessPanel(\Filament\Panel $panel): bool
     {
+        if (! $this->is_active) {
+        return false;
+        }   
         // حماية لوحة المدير (رقم 1)
         if ($panel->getId() === 'djaniro00001986') {
             return $this->role === 1;

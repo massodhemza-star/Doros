@@ -7,5 +7,14 @@
     "Teachers": "الأساتذة",
     "General Settings": "الإعدادات العامة",
     "Create": "إنشاء جديد",
-    "Edit": "تعديل"
+    "Edit": "تعديل",
+    "User": "مستخدم",
+    "Users": "المستخدمين",
+    "Role": "الرتبة",
+    "Administrator": "مدير عام",
+    "Teacher": "أستاذ",
+    "Status": "الحالة",
+    "Active": "مفعّل",
+    "Inactive": "غير مفعّل",
+    "Password": "كلمة المرور"
 }
