@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+// ✨ هذا هو المسار الجديد الصحيح المذكور في التوثيق الرسمي للرابط
+use BezhanSalleh\LanguageSwitch\LanguageSwitch; 
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +21,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // إعدادات الحزمة الرسمية
+        LanguageSwitch::configureUsing(function (LanguageSwitch $switch) {
+            $switch
+                ->locales(['ar', 'fr']) // اللغات التي نريد دعمها
+                ->visible(outsidePanels: true); // إظهار الزر في صفحة الدخول أيضاً
+        });
     }
 }
