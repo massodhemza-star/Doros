@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\User;
+use App\Observers\UserObserver;
 use Illuminate\Support\ServiceProvider;
 // ✨ هذا هو المسار الجديد الصحيح المذكور في التوثيق الرسمي للرابط
 use BezhanSalleh\LanguageSwitch\LanguageSwitch; 
@@ -27,5 +29,8 @@ class AppServiceProvider extends ServiceProvider
                 ->locales(['ar', 'fr']) // اللغات التي نريد دعمها
                 ->visible(outsidePanels: true); // إظهار الزر في صفحة الدخول أيضاً
         });
+
+        // ✨ تفعيل المراقب ليراقب جدول المستخدمين
+        User::observe(UserObserver::class);
     }
 }

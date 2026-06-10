@@ -16,5 +16,17 @@
     "Status": "الحالة",
     "Active": "مفعّل",
     "Inactive": "غير مفعّل",
-    "Password": "كلمة المرور"
+    "Password": "كلمة المرور",
+    "Package": "الباقة",
+    "Packages": "الباقات",
+    "Price": "السعر",
+    "Monthly Lesson Limit": "الحد الشهري لتوليد الدروس",
+    "Daily Lesson Limit": "الحد اليومي لتوليد الدروس",
+    "Duration (Days)": "مدة الصلاحية (بالأيام)",
+    "Subscription": "اشتراك",
+    "Subscriptions": "الاشتراكات",
+    "Starts At": "تاريخ البداية",
+    "Ends At": "تاريخ النهاية",
+    "Lessons Used This Month": "الدروس المستهلكة (هذا الشهر)",
+    "Lessons Used Today": "الدروس المستهلكة (اليوم)"
 }
