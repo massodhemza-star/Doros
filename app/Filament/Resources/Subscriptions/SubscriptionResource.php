@@ -2,24 +2,26 @@
 
 namespace App\Filament\Resources\Subscriptions;
 
-// ... اترك سطر namespace وسطر استدعاء Pages كما هما في ملفك ...
-
+use App\Filament\Resources\Subscriptions\Pages\CreateSubscription;
+use App\Filament\Resources\Subscriptions\Pages\EditSubscription;
+use App\Filament\Resources\Subscriptions\Pages\ListSubscriptions;
 use App\Models\Subscription;
+use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Table;
 use Filament\Forms\Components;
 use Filament\Tables;
-use Filament\Tables\Table;
 
 class SubscriptionResource extends Resource
 {
     protected static ?string $model = Subscription::class;
 
-    public static function getNavigationIcon(): string|null
-    {
-        return 'heroicon-o-clipboard-document-check'; // أيقونة مناسبة للاشتراكات
-    }
+    // تغيير الأيقونة لتناسب الاشتراكات
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentCheck;
 
+    // دوال الترجمة العربية/الفرنسية
     public static function getPluralModelLabel(): string
     {
         return __('Subscriptions');
@@ -36,13 +38,13 @@ class SubscriptionResource extends Resource
             ->components([
                 Components\Select::make('user_id')
                     ->label(__('Teacher'))
-                    ->relationship('user', 'name') // جلب أسماء الأساتذة من قاعدة البيانات
+                    ->relationship('user', 'name')
                     ->searchable()
                     ->required(),
 
                 Components\Select::make('package_id')
                     ->label(__('Package'))
-                    ->relationship('package', 'name') // جلب أسماء الباقات من قاعدة البيانات
+                    ->relationship('package', 'name')
                     ->searchable()
                     ->required(),
 
@@ -101,8 +103,7 @@ class SubscriptionResource extends Resource
                     ->sortable(),
 
                 Tables\Columns\TextColumn::make('lessons_used_this_month')
-                    ->label(__('Lessons Used This Month'))
-                    ->sortable(),
+                    ->label(__('Lessons Used This Month')),
 
                 Tables\Columns\ToggleColumn::make('is_active')
                     ->label(__('Status')),
@@ -128,5 +129,12 @@ class SubscriptionResource extends Resource
         ];
     }
 
-    // ... اترك دالة getPages كما هي في ملفك ...
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListSubscriptions::route('/'),
+            'create' => CreateSubscription::route('/create'),
+            'edit' => EditSubscription::route('/{record}/edit'),
+        ];
+    }
 }
