@@ -1,0 +1,20 @@
+{
+    "Dashboard": "Tableau de bord",
+    "Name": "Nom complet",
+    "Email": "Email",
+    "Save": "Enregistrer",
+    "Cancel": "Annuler",
+    "Teachers": "Enseignants",
+    "General Settings": "Paramètres généraux",
+    "Create": "Créer",
+    "Edit": "Modifier",
+    "User": "Utilisateur",
+    "Users": "Utilisateurs",
+    "Role": "Rôle",
+    "Administrator": "Administrateur",
+    "Teacher": "Enseignant",
+    "Status": "Statut",
+    "Active": "Actif",
+    "Inactive": "Inactif",
+    "Password": "Mot de passe"
+}
