@@ -522,7 +522,8 @@ class SpecialtySeeder extends Seeder
                     ['code' => $specialty['code']],
                     [
                         'name' => $specialty['name'],
-                        'branch_id' => $branch->id
+                        'branch_id' => $branch->id,
+                        'training_mode_id' => 1
                     ]
                 );
             }
