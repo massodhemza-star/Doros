@@ -511,25 +511,29 @@ class ApprentissageSpecialtySeeder extends Seeder
             ['code' => 'THC0706', 'name' => 'صيانة أجهزة صناعة الألبسة', 'branch_code' => 'THC'],
         ];
 
-        // سحب كل الشعب لتجنب تكرار الاستعلامات في قاعدة البيانات
+
+// سحب كل الشعب لتجنب تكرار الاستعلامات في قاعدة البيانات
+       // سحب كل الشعب لتجنب تكرار الاستعلامات في قاعدة البيانات
         $branches = Branch::all()->keyBy('code');
 
         foreach ($specialties as $specialty) {
             $branch = $branches->get($specialty['branch_code']);
 
             if ($branch) {
-                // دمج حرف A في نهاية الكود تلقائياً
+                // دمج حرف A في نهاية الكود الخاص بالتمهين
                 $apprentissageCode = $specialty['code'] . 'A';
 
                 Specialty::firstOrCreate(
-                    ['code' => $apprentissageCode],
+                    // البحث باستخدام الكود الجديد المدمج بحرف A
+                    ['code' => $apprentissageCode], 
                     [
                         'name' => $specialty['name'],
                         'branch_id' => $branch->id,
-                        'training_mode' => 'apprentissage' // إضافة نمط التكوين للتمهين
+                        // ربط التخصص بنمط التمهين (الرقم 2)
+                        'training_mode_id' => 2 
                     ]
                 );
             }
         }
-    }
+}
 }
