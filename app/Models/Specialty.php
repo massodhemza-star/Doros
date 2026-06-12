@@ -19,4 +19,9 @@ class Specialty extends Model
     {
         return $this->hasMany(Module::class);
     }
+
+    public function trainingMode()
+    {
+        return $this->belongsTo(TrainingMode::class);
+    }
 }

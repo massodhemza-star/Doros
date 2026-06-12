@@ -17,6 +17,9 @@ return new class extends Migration
             // الربط بجدول الشعب (Foreign Key)
             $table->foreignId('branch_id')->constrained()->cascadeOnDelete(); 
             
+            // إضافة حقل نمط التكوين وربطه بالجدول الجديد
+            $table->foreignId('training_mode_id')->constrained('training_modes')->cascadeOnDelete();
+            
             // كود التخصص (مثال: INT0701) - جعلناه فريداً لمنع التكرار
             $table->string('code')->unique(); 
             
