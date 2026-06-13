@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('modules', function (Blueprint $table) {
             $table->id();
-            $table->string('name_ar'); // الاسم بالعربية (مثال: صيانة الحاسوب)
-            $table->string('name_fr'); // الاسم بالفرنسية (مثال: Maintenance Informatique)
+            $table->string('name_ar')->nullable(); // 🌟 تغييرها لتصبح nullable
+            $table->string('name_fr')->nullable(); // 🌟 تغييرها لتصبح nullable
             
             //  حقول نظام الموافقة والرقابة
             $table->boolean('is_approved')->default(false); // حالة القبول من طرف المدير (افتراضيا غير مقبول)
