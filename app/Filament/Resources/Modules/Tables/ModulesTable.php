@@ -4,11 +4,12 @@ namespace App\Filament\Resources\Modules\Tables;
 
 use Filament\Tables\Table;
 use Filament\Tables\Columns\TextColumn;
-
-// 🌟 استدعاء الأزرار من المسار الصحيح المتوافق مع إصدارك
-use Filament\Actions\EditAction;
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
+use Filament\Tables\Columns\ToggleColumn;
+use Filament\Tables\Filters\TernaryFilter;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Actions\EditAction; // 🌟 التعديل الصحيح لـ Filament v5 هنا
+use Filament\Actions\BulkActionGroup; // 🌟 التعديل هنا أيضاً
+use Filament\Actions\DeleteBulkAction; // 🌟 والتعديل هنا أيضاً
 
 class ModulesTable
 {
@@ -16,28 +17,41 @@ class ModulesTable
     {
         return $table
             ->columns([
-                TextColumn::make('id')
-                    ->label('الرقم')
-                    ->sortable(),
-                TextColumn::make('specialty.name')
+                TextColumn::make('name_ar')
+                    ->label('المادة (عربي)')
+                    ->searchable(),
+
+                TextColumn::make('specialty.name') // تأكد من اسم حقل التخصص كما في الاستمارة
                     ->label('التخصص')
                     ->sortable()
                     ->searchable(),
-                TextColumn::make('name')
-                    ->label('اسم المادة')
-                    ->searchable(),
-                TextColumn::make('program_version')
-                    ->label('طبعة البرنامج')
+
+                TextColumn::make('program_year')
+                    ->label('سنة البرنامج')
                     ->sortable()
-                    ->searchable(),
-                TextColumn::make('created_at')
-                    ->label('تاريخ الإضافة')
-                    ->dateTime()
-                    ->sortable()
+                    ->badge(),
+
+                ToggleColumn::make('is_approved')
+                    ->label('معتمدة؟')
+                    ->sortable(),
+
+                TextColumn::make('creator.name')
+                    ->label('أضيفت بواسطة')
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
+                TernaryFilter::make('is_approved')
+                    ->label('حالة الاعتماد')
+                    ->trueLabel('المواد المعتمدة فقط')
+                    ->falseLabel('مواد بانتظار المراجعة')
+                    ->native(false),
+
+                SelectFilter::make('program_year')
+                    ->options([
+                        2011 => 'برنامج 2011',
+                        2023 => 'برنامج 2023 (محيّن)',
+                    ])
+                    ->label('تصفية حسب البرنامج'),
             ])
             ->actions([
                 EditAction::make(),

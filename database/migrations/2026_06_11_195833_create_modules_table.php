@@ -13,15 +13,19 @@ return new class extends Migration
     {
         Schema::create('modules', function (Blueprint $table) {
             $table->id();
+            $table->string('name_ar'); // الاسم بالعربية (مثال: صيانة الحاسوب)
+            $table->string('name_fr'); // الاسم بالفرنسية (مثال: Maintenance Informatique)
             
-            // الربط بجدول التخصصات (Foreign Key)
-            $table->foreignId('specialty_id')->constrained()->cascadeOnDelete(); 
+            //  حقول نظام الموافقة والرقابة
+            $table->boolean('is_approved')->default(false); // حالة القبول من طرف المدير (افتراضيا غير مقبول)
+            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete(); // الأستاذ الذي أضاف المادة
             
-            // اسم المادة / المقياس (مثال: بيئة العمل)
-            $table->string('name'); 
+            $table->integer('program_year')->nullable(); // سنة البرنامج البيداغوجي (مثال: 2011 أو 2023)
+            $table->string('code')->nullable(); 
+            $table->integer('coefficient')->nullable(); 
+            $table->integer('hourly_volume')->nullable(); 
             
-            // طبعة البرنامج (مثال: 2011 أو 2023)
-            $table->string('program_version'); 
+            $table->foreignId('specialty_id')->constrained('specialties')->cascadeOnDelete();
             
             $table->timestamps();
         });

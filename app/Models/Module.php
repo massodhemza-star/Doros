@@ -2,21 +2,32 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Module extends Model
 {
-    protected $guarded = [];
+    use HasFactory;
 
-    // المادة تتبع لتخصص واحد
-    public function specialty()
+    protected $fillable = [
+        'name_ar', 
+        'name_fr', 
+        'program_year', 
+        'code', 
+        'coefficient', 
+        'hourly_volume', 
+        'specialty_id'
+    ];
+
+    // علاقة المادة بأغلفة الدروس التابعة لها (علاقة واحد إلى متعدد)
+    public function lessonInstances()
     {
-        return $this->belongsTo(Specialty::class);
+        return $this->hasMany(LessonInstance::class);
     }
 
-    // المادة يمكن أن تحتوي على عدة دروس (وثائق)
-    public function documents()
-    {
-        return $this->hasMany(Document::class);
-    }
+    // ملاحظة: إذا كان لديك موديل للتخصص Specialty، اترك هذه العلاقة
+     public function specialty()
+     {
+         return $this->belongsTo(Specialty::class);
+     }
 }
