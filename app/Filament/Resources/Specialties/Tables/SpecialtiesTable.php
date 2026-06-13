@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Specialties\Tables;
 
 use Filament\Tables\Table;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 
 // 🌟 استدعاء الأزرار من المسار الصحيح المتوافق مع إصدارك
 use Filament\Actions\EditAction;
@@ -36,7 +37,19 @@ class SpecialtiesTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
+                // فلتر الشعبة
+                SelectFilter::make('branch_id')
+                    ->label('الشعبة')
+                    ->relationship('branch', 'name')
+                    ->searchable()
+                    ->preload(),
+
+                // فلتر نمط التكوين
+                SelectFilter::make('training_mode_id')
+                    ->label('نمط التكوين')
+                    ->relationship('trainingMode', 'name') // تأكد من أن اسم العلاقة في الموديل هو trainingMode
+                    ->searchable()
+                    ->preload(),
             ])
             ->actions([
                 EditAction::make(),
