@@ -79,31 +79,40 @@ TextEntry::make('markdown_path')
                                     $html = Str::markdown($markdownContent);
                                     
                                     // ✨ كود CSS مخصص ومصمم خصيصاً للمذكرات التربوية الجزائرية (يدعم الوضع الفاتح والليلي)
-                                    $customCss = '
+                                   $customCss = '
                                     <style>
-                                        .custom-lesson-view { line-height: 1.8; font-size: 16px; color: #374151; font-family: Tahoma, Arial, sans-serif; }
-                                        .custom-lesson-view h1, .custom-lesson-view h2, .custom-lesson-view h3 { font-weight: bold; margin-top: 1.5em; margin-bottom: 0.5em; color: #111827; }
-                                        .custom-lesson-view h1 { font-size: 1.8rem; border-bottom: 2px solid #10b981; padding-bottom: 10px; color: #047857; text-align: center; }
-                                        .custom-lesson-view h2 { font-size: 1.4rem; color: #059669; border-right: 4px solid #10b981; padding-right: 10px; }
-                                        .custom-lesson-view h3 { font-size: 1.2rem; }
-                                        .custom-lesson-view table { width: 100%; border-collapse: collapse; margin: 1.5em 0; background-color: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-                                        .custom-lesson-view th, .custom-lesson-view td { border: 1px solid #d1d5db; padding: 12px 15px; text-align: right; }
-                                        .custom-lesson-view th { background-color: #f3f4f6; font-weight: bold; color: #1f2937; }
-                                        .custom-lesson-view tr:nth-child(even) { background-color: #f9fafb; }
-                                        .custom-lesson-view ul, .custom-lesson-view ol { padding-right: 25px; margin: 1em 0; }
-                                        .custom-lesson-view li { margin-bottom: 0.5em; list-style-type: disc; }
-                                        .custom-lesson-view p { margin-bottom: 1em; text-align: justify; }
-                                        .custom-lesson-view strong { font-weight: bold; color: #111827; }
+                                        .custom-lesson-view { line-height: 1.8; font-size: 16px; color: #1f2937; font-family: "Sakkal Majalla", "Traditional Arabic", Tahoma, sans-serif; }
                                         
-                                        /* دعم الوضع الليلي (Dark Mode) في فلامنت */
-                                        .dark .custom-lesson-view { color: #d1d5db; }
-                                        .dark .custom-lesson-view h1, .dark .custom-lesson-view h2, .dark .custom-lesson-view h3, .dark .custom-lesson-view strong { color: #f3f4f6; }
-                                        .dark .custom-lesson-view h1 { border-bottom-color: #059669; color: #34d399; }
-                                        .dark .custom-lesson-view h2 { color: #10b981; border-right-color: #059669; }
-                                        .dark .custom-lesson-view table { background-color: #1f2937; box-shadow: none; }
-                                        .dark .custom-lesson-view th, .custom-lesson-view td { border-color: #4b5563; }
-                                        .dark .custom-lesson-view th { background-color: #374151; color: #f3f4f6; }
-                                        .dark .custom-lesson-view tr:nth-child(even) { background-color: #111827; }
+                                        /* تنسيق العناوين الرئيسية للأجزاء الثلاثة */
+                                        .custom-lesson-view h1 { 
+                                            font-size: 1.6rem; 
+                                            background-color: #f3f4f6; 
+                                            border-right: 5px solid #2563eb; 
+                                            padding: 10px 15px; 
+                                            color: #1e3a8a; 
+                                            margin-top: 2em; 
+                                            margin-bottom: 1em;
+                                            page-break-before: always; /* يفصل الأجزاء في صفحات مستقلة عند الطباعة */
+                                        }
+                                        .custom-lesson-view h1:first-child { page-break-before: avoid; }
+                                        
+                                        .custom-lesson-view h2 { font-size: 1.3rem; color: #1d4ed8; font-weight: bold; margin-top: 1.5em; text-decoration: underline; }
+                                        
+                                        /* تنسيق جداول البطاقة البيداغوجية والسيرورة */
+                                        .custom-lesson-view table { width: 100%; border-collapse: collapse; margin: 1.5em 0; background-color: #ffffff; }
+                                        .custom-lesson-view th, .custom-lesson-view td { border: 2px solid #000000; padding: 10px; text-align: right; vertical-align: top; }
+                                        .custom-lesson-view th { background-color: #e5e7eb; font-weight: bold; text-align: center; font-size: 1.1rem; }
+                                        
+                                        .custom-lesson-view p { margin-bottom: 0.8em; text-align: justify; }
+                                        .custom-lesson-view hr { border: 1px dashed #cbd5e1; margin: 2em 0; }
+                                        
+                                        /* دعم الوضع الليلي */
+                                        .dark .custom-lesson-view { color: #e5e7eb; }
+                                        .dark .custom-lesson-view h1 { background-color: #1e40af; color: #ffffff; border-right-color: #60a5fa; }
+                                        .dark .custom-lesson-view h2 { color: #60a5fa; }
+                                        .dark .custom-lesson-view table { background-color: transparent; }
+                                        .dark .custom-lesson-view th, .dark .custom-lesson-view td { border-color: #4b5563; }
+                                        .dark .custom-lesson-view th { background-color: #374151; }
                                     </style>
                                     ';
 
